@@ -71,7 +71,7 @@ export default function Table({ users, onDelete, onEdit, onView }) {
           border: "1px solid #d5dbe1",
           borderRadius: "8px",
           bgcolor: "white",
-          overflow: "hidden",
+          overflowX: "auto",
         }}
       >
         <MuiTable sx={{ minWidth: 800 }}>

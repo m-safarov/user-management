@@ -138,7 +138,14 @@ export default function App() {
   return (
     <Box sx={{ bgcolor: "#ffffff", minHeight: "100vh", p: "24px", fontFamily: "sans-serif" }}>
       {/* Top Bar */}
-      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 3 }}>
+      <Box sx={{
+        display: "flex",
+        flexWrap: { xs: "wrap", sm: "nowrap" },
+        justifyContent: "space-between",
+        alignItems: "center",
+        gap: { xs: 2, sm: 0 },
+        mb: 3,
+      }}>
         <Typography sx={{ fontSize: "22px", color: "#40464c", fontWeight: 500 }}>
           User List
         </Typography>
@@ -184,12 +191,18 @@ export default function App() {
       </Box>
 
       {/* Filter Row */}
-      <Box sx={{ display: "flex", alignItems: "center", gap: 2, mb: 4 }}>
+      <Box sx={{
+        display: { xs: "grid", md: "flex" },
+        gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+        alignItems: "center",
+        gap: 2,
+        mb: 4,
+      }}>
         <Select
           size="small"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          sx={{ width: "270px" }}
+          sx={{ width: { xs: "100%", md: "270px" } }}
         >
           <MenuItem value="All status">All status</MenuItem>
           <MenuItem value="ACTIVE">Active</MenuItem>
@@ -200,7 +213,7 @@ export default function App() {
           size="small"
           value={cityFilter}
           onChange={(e) => setCityFilter(e.target.value)}
-          sx={{ width: "270px" }}
+          sx={{ width: { xs: "100%", md: "270px" } }}
         >
           <MenuItem value="All cites">All cites</MenuItem>
           <MenuItem value="Dushanbe">Dushanbe</MenuItem>
@@ -227,12 +240,12 @@ export default function App() {
           {sort === "none" ? "SORT" : sort === "az" ? "А-Я" : "Я-А"}
         </Button>
 
-        <Box sx={{ flexGrow: 1 }} />
+        <Box sx={{ flexGrow: 1, display: { xs: "none", md: "block" } }} />
 
         <TextField
           size="small"
           placeholder="Name, email, etc..."
-          sx={{ width: "300px" }}
+          sx={{ width: { xs: "100%", md: "300px" } }}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           slotProps={{
